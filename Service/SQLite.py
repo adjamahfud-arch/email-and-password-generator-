@@ -1,0 +1,31 @@
+import sqlite3
+
+class Database:
+   def __init__(self):
+       self.con =sqlite3.connect("Data/File.db")
+       self.creat()
+       self.con.row_factory =sqlite3.Row
+     
+   #method untuk membuat tabel
+   def creat(self):
+       self.con.execute("""
+           CREATE TABLE IF NOT EXISTS data (
+                id INT PRIMARY KEY AUTOINCREMENT,
+                email VARCHAR(22) NOT NULL,
+                password TEXT NOT NULL,
+                waktu VARCHAR(15) NOT NULL,
+                status INT NOT NULL DEFAULT 0 CHECK (status IN (0,1)) 
+           )
+           """)
+       self.con.commit()
+     
+   #method untuk menyimpan data 
+   def simpan(self,email: str,sandi: str,waktu: str,status: int) -> None:
+       cursor =self.con.cursor()
+       cursor.execute("""
+            INSERT INTO data (email,password,waktu,status) VALUES (?,?,?,?)
+            """,
+            (email,sandi,waktu,status)   
+      )
+      if cursor.rowcount == 0:
+         print("data gagal di simpan")
