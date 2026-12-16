@@ -10,7 +10,7 @@ class Database:
    def creat(self):
        self.con.execute("""
            CREATE TABLE IF NOT EXISTS data (
-                id INT PRIMARY KEY AUTOINCREMENT,
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
                 email VARCHAR(22) NOT NULL,
                 password TEXT NOT NULL,
                 waktu VARCHAR(15) NOT NULL,
@@ -27,5 +27,11 @@ class Database:
             """,
             (email,sandi,waktu,status)   
       )
-      if cursor.rowcount == 0:
+       self.con.commit()
+       if cursor.rowcount ==0:
          print("data gagal di simpan")
+       else:
+         print("data berhasil tersimpan")
+
+   def closed(self):
+       self.con.close()
