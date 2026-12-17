@@ -1,6 +1,10 @@
 def crud():
-    print("-" * 15)
+    print("-" * 12)
     print("1.daftar")
     print("2.login")
-    print("-" * 15)
+    print("3.keluar")
+    print("-" * 12)
 
+def sapa():
+    print("Selamat datang di program validasi saya")
+  

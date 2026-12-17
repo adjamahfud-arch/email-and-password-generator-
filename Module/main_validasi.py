@@ -30,7 +30,23 @@ def password():
        except Exception as e:
            print(f"error:{e}")
 
-
+def pilih():
+    while True:
+      try:
+        choice =input("pilihlah fungsi di atas:").strip()
+        if choice =="":
+           print("pilihan wajib di isi")
+           continue
+        ubah =int(choice)
+        return ubah
+        
+      except ValueError:
+          print("pilihan harus di isi dengan angka")
+          continue
+      except Exception as e:
+          print(f"error :({e})")
+          continue
+        
 if __name__ =="__main__":
-   password()
+   pilih()
   

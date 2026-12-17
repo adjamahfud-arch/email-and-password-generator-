@@ -1,9 +1,10 @@
-import json
 from pathlib import Path
 import main_validasi as al
 from datetime import datetime
 from Service.hashing import Hash
+from Service.sql import Database as db
 from helpers.waktu import Time
+from helpers.kolom import crud, sapa
 
 
 def main():
@@ -18,7 +19,15 @@ def main():
       
         
 if __name__ =="__main__":
-   main()  
-      
+   conf =db()
+   while True:
+      sapa()
+      crud()
+      klm =al.pilih()
+      if klm == 1:
+         main()
+      if klm == 3:
+         conf.closed()
+         break
       
       
