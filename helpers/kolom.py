@@ -7,4 +7,10 @@ def crud():
 
 def sapa():
     print("Selamat datang di program validasi saya")
-  
+
+def muncul(jumlah):
+    if jumlah == 0:
+       sapa()
+       crud()
+       
+    

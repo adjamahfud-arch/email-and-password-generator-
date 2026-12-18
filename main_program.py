@@ -1,10 +1,10 @@
 from pathlib import Path
-import main_validasi as al
+import Module.main_validasi as al
 from datetime import datetime
 from Service.hashing import Hash
 from Service.sql import Database as db
 from helpers.waktu import Time
-from helpers.kolom import crud, sapa
+from helpers.kolom import muncul
 
 
 def main():
@@ -19,12 +19,13 @@ def main():
       
         
 if __name__ =="__main__":
+   retry = 0
    conf =db()
    while True:
-      sapa()
-      crud()
+      muncul(retry)
       klm =al.pilih()
       if klm == 1:
+         retry += 1
          main()
       if klm == 3:
          conf.closed()

@@ -6,7 +6,7 @@ import json
 parent =Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(parent))
 
-import main_validasi as mv
+import Module.main_validasi as mv
 
 class Cocok:
      def __init__(self,salah: int =0) -> None:
