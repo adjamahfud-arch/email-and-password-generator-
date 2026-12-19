@@ -220,3 +220,4 @@ __marimo__/
 .streamlit/secrets.toml
 
 simpan_data.json
+requirements.txt

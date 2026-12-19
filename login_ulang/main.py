@@ -7,6 +7,7 @@ parent =Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(parent))
 
 import Module.main_validasi as mv
+from Service.sql import Database as db
 
 class Cocok:
      def __init__(self,salah: int =0) -> None:
@@ -31,19 +32,25 @@ class Cocok:
          if not self.kesempatan > self.salah:
             print("kesempatan habis keluar dari program")
             return True
-               
+
+def get_out(kesempatan, salah):
+    if not kesempatan > salah:
+       print("kesempatan habis keluar dari program")
+      
 def main():
+   verity =db()
+   change = 3
+   invalid = 0
    cc =Cocok()
    while True:
-      mtode =cc.keluar()
-      if mtode:
-         sys.exit()
       emaill =mv.email_vali()
       keyy =mv.password()
-      hasil =cc.cocok(emaill,keyy)
+      hasil =verity.cocokan(emaill,keyy)
       if hasil:
          break
       else:
+         invalid += 1
+         get_out(change, invalid)
          continue
       
 if __name__ =="__main__":

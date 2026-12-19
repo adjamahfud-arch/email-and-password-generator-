@@ -35,3 +35,21 @@ class Database:
 
    def closed(self):
        self.con.close()
+     
+   def ambil(self):
+       cursor =self.con.cursor()
+       cursor.execute("""
+          SELECT email, password FROM data
+          """).fetchone()
+       return cursor
+
+   def cocokan(email: str,sandi: str) -> None:
+       kumpul =self.ambil()
+       for row in kumpul:
+           if row["email"] == email and row["password"] == sandi:
+              print("password benar,berhasil masuk")
+              return True
+           else:
+             print("password atau email tidak valid")
+             return False
+     
