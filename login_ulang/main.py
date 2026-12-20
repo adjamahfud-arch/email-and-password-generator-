@@ -8,6 +8,7 @@ sys.path.insert(0, str(parent))
 
 import Module.main_validasi as mv
 from Service.sql import Database as db
+from Service.hashing import Std_hashing as sh
 
 class Cocok:
      def __init__(self,salah: int =0) -> None:
@@ -36,6 +37,7 @@ class Cocok:
 def get_out(kesempatan, salah):
     if not kesempatan > salah:
        print("kesempatan habis keluar dari program")
+       sys.exit()
       
 def main():
    verity =db()
@@ -45,7 +47,9 @@ def main():
    while True:
       emaill =mv.email_vali()
       keyy =mv.password()
-      hasil =verity.cocokan(emaill,keyy)
+      trans =sh.hash_email(emaill)
+      trans_ =sh.hash_sandi(keyy)
+      hasil =verity.cocokan(trans,trans_)
       if hasil:
          break
       else:

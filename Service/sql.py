@@ -11,7 +11,7 @@ class Database:
        self.con.execute("""
            CREATE TABLE IF NOT EXISTS data (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
-                email VARCHAR(22) NOT NULL,
+                email TEXT NOT NULL,
                 password TEXT NOT NULL,
                 waktu VARCHAR(15) NOT NULL,
                 status INT NOT NULL DEFAULT 0 CHECK (status IN (0,1)) 
@@ -43,7 +43,7 @@ class Database:
           """).fetchone()
        return cursor
 
-   def cocokan(email: str,sandi: str) -> None:
+   def cocokan(self,email: str,sandi: str) -> None:
        kumpul =self.ambil()
        for row in kumpul:
            if row["email"] == email and row["password"] == sandi:
@@ -52,4 +52,7 @@ class Database:
            else:
              print("password atau email tidak valid")
              return False
-     
+
+if __name__ =="__main__":
+   db =Database()
+   db.cocokan()
