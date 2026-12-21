@@ -4,7 +4,7 @@ class Database:
    def __init__(self):
        self.con =sqlite3.connect("Data/File.db")
        self.creat()
-       self.con.row_factory =sqlite3.Row
+       self.con.row_factory=sqlite3.Row
      
    #method untuk membuat tabel
    def creat(self):
@@ -36,17 +36,21 @@ class Database:
    def closed(self):
        self.con.close()
      
-   def ambil(self):
+   def ambil(self,em):
        cursor =self.con.cursor()
        cursor.execute("""
-          SELECT email, password FROM data
-          """).fetchone()
-       return cursor
+          SELECT email, password FROM data 
+          WHERE email == ?
+          """,
+          (em,)
+       )
+       return cursor.fetchone()
 
    def cocokan(self,email: str,sandi: str) -> None:
-       kumpul =self.ambil()
-       for row in kumpul:
-           if row["email"] == email and row["password"] == sandi:
+       kumpul =self.ambil(email)
+       snd =kumpul["password"]
+       for row in snd:
+           if row == sandi:
               print("password benar,berhasil masuk")
               return True
            else:
