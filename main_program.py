@@ -5,9 +5,10 @@ from Service.hashing import Hash
 from Service.sql import Database as db
 from helpers.waktu import Time
 from helpers.kolom import muncul
+from login_ulang.main import maine
 
 
-def main():
+def utama():
     sts =1
     try:
       eml =al.email_vali()
@@ -26,7 +27,10 @@ if __name__ =="__main__":
       klm =al.pilih()
       if klm == 1:
          retry += 1
-         main()
+         utama()
+      if klm == 2:
+         retry += 1
+         maine()
       if klm == 3:
          conf.closed()
          break

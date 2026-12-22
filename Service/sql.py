@@ -48,14 +48,15 @@ class Database:
 
    def cocokan(self,email: str,sandi: str) -> None:
        kumpul =self.ambil(email)
-       snd =kumpul["password"]
-       for row in snd:
-           if row == sandi:
-              print("password benar,berhasil masuk")
-              return True
-           else:
-             print("password atau email tidak valid")
-             return False
+       if kumpul is None:
+          print("email tidak di temukan")
+          return False
+       if kumpul["password"] == sandi:
+          print("password benar,berhasil masuk")
+          return True
+       else:
+          print("password tidak valid")
+          return False
 
 if __name__ =="__main__":
    db =Database()
